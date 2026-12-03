@@ -45,3 +45,19 @@ Zaznacz `[x]` wyłącznie po potwierdzeniu kryterium, dodając na końcu ` | evi
 
 - [ ] M7.1 Autoryzowane stabilne wydanie z identyfikowalnym artefaktem jest dostępne
 - [ ] M7.2 Instalacja wydanego artefaktu i test odbiorcy przechodzą
+
+## Najbliższe pakiety prac
+
+**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P2 (po konkretnym odbiorcy transformacji)
+
+### Stan i dowody
+
+Zgodność z RGBT/RVI/XR jest hipotezą. Nie wykazano, że nowy pakiet jest twardą zależnością którejkolwiek sprawdzonej aplikacji.
+
+### Następny pakiet prac
+
+Rozpocząć od jednego wektora testowego i istniejącej transformacji. Pełne SE(2)/SE(3) dopiero po potwierdzeniu potrzeby. Nie dublować TF2 ani modelu kamery.
+
+### Kryterium odbioru
+
+Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
