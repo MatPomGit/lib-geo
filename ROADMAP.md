@@ -48,23 +48,16 @@ Zaznacz `[x]` wyłącznie po potwierdzeniu kryterium, dodając na końcu ` | evi
 
 ## Najbliższe pakiety prac
 
-**Wersja planu:** 1.0.0 · **Data:** 2026-12-03 · **Priorytet:** P1 (kolejny etap po P0)
-**Szacunek:** 3–4 PR do odbioru zaplanowanego zakresu. To liczba pakietów pracy, nie procent gotowości ani gwarancja wydania.
+**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P2 (po konkretnym odbiorcy transformacji)
 
-### Punkt wyjścia
+### Stan i dowody
 
-Szkielet z ogólnym `ROADMAP.md`, bez kodu domenowego. Issue #1 definiuje pozy i transformacje 2D/3D.
+Zgodność z RGBT/RVI/XR jest hipotezą. Nie wykazano, że nowy pakiet jest twardą zależnością którejkolwiek sprawdzonej aplikacji.
 
-Wersja źródłowa zapisana w metadanych: `0.1.0`.
+### Następny pakiet prac
 
-Źródła: [main ab25c4ec41](https://github.com/MatPomGit/lib-geo/commit/ab25c4ec414277b5163321f0090929904f050048) · [README](https://github.com/MatPomGit/lib-geo/blob/ab25c4ec414277b5163321f0090929904f050048/README.md) · [PROJECT_STATE.yaml](https://github.com/MatPomGit/lib-geo/blob/ab25c4ec414277b5163321f0090929904f050048/PROJECT_STATE.yaml) · [Issue #1](https://github.com/MatPomGit/lib-geo/issues/1).
+Rozpocząć od jednego wektora testowego i istniejącej transformacji. Pełne SE(2)/SE(3) dopiero po potwierdzeniu potrzeby. Nie dublować TF2 ani modelu kamery.
 
-### Kolejność realizacji
+### Kryterium odbioru
 
-1. **Pierwsze zadanie.** Doprecyzować M0/M1 w istniejącej roadmapie. Zdefiniować jawne `source_frame` i `target_frame`, jednostki SI, kolejność kwaternionu, format JSON i kierunek kompozycji.
-2. **Weryfikacja.** Zaimplementować minimalne SE(2)/SE(3): transformację punktu, kompozycję i odwrotność. Sprawdzić tożsamość, znane obroty, błędne ramy i odrzucanie zerowych kwaternionów.
-3. **Odbiór i dalszy zakres.** Odebrać jeden wymienny zestaw wektorów testowych w konsumentach. Bez dublowania modelu kamer `lib-vis`, śledzenia `lib-track` ani fizyki.
-
-### Kryterium zamknięcia
-
-Pakiet albo minimalny przepływ offline zweryfikowany poza checkoutem, udokumentowane testy na docelowym SHA i jeden opisany przypadek użycia. Walidacja urządzenia wyłącznie tam, gdzie jest wymagana przez zakres. Stabilne wydanie wymaga dodatkowo niezależnej recenzji, licencji, zgodności kontraktu, autoryzacji oraz testu instalacji wydanego artefaktu.
+Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
