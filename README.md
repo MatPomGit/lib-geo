@@ -1,38 +1,19 @@
-# REPLACE_LIB_TITLE
+# lib-geo
 
-**Rodzaj:** `lib-*` · **Etap:** scaffold · **API:** eksperymentalne, niewydane.  
-**Autor podstawowy:** Mateusz Pomianek; opcjonalni współautorzy po potwierdzeniu wkładu.
+**Wersja źródła:** 1.0.0 · **Stan:** MVP biblioteki w rozwoju, bez wydania.
 
-Repozytorium definiuje jeden komponent wielokrotnego użytku, z jawnie wersjonowanym kontraktem.
-Warto tworzyć osobną bibliotekę dopiero, gdy istnieje rzeczywiste współużycie albo niezależny cykl życia i wersjonowania.
+## Transformacja punktów między układami
 
-## Publiczny interfejs
+Przenosi punkt XY z istniejącego lokalnego układu kartezjańskiego do drugiego układu. Jeden krok obrotu (radiany przeciwnie do ruchu wskazówek zegara) i przesunięcia (te same jednostki co punkt), z nazwanymi układami i operacją odwrotną. Poza zakresem są geodezyjne układy odniesienia, SE(3), kalibracja i TF2.
 
-[docs/contracts.md](docs/contracts.md), [config/api.json](config/api.json).
+Python 3.11 lub nowszy. Brak zależności wykonawczych. Z katalogu repozytorium wykonaj `python -m pip install .`.
 
-## Zależności i kompatybilność
+```python
+from lib_geo import Transform2D
 
-[docs/compatibility.md](docs/compatibility.md), [docs/consumers.md](docs/consumers.md).
-
-## Walidacja szkieletu
-
-```bash
-python scripts/validate_repository.py --phase scaffold
-python scripts/validate_documentation.py
-python scripts/validate_pages.py
-python -m unittest discover -s tests -v
+print(Transform2D("sensor", "rig", 0, 10, 20).apply((2, 3), source="sensor"))
 ```
 
-Zacznij od [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md). GitHub Packages jest opcjonalnym kanałem zależnym od ekosystemu.
+Test: `python -m unittest discover -s tests -v`. Kontrakt: [config/api.json](config/api.json). Odbiorcy i dalsze kroki: [ROADMAP.md](ROADMAP.md). Przykład jest syntetyczny; integracja z rzeczywistym odbiorcą pozostaje odrębnym etapem.
 
-## Audyt i kontrole jakości
-
-Zobacz [audyt szablonu z 2026-11-19](reviews/2026-11-19-template-audit.md) i plan działań P0–P2. Publiczne repozytoria mogą korzystać z GitHub-hosted runners. Szablon zawiera minimalny [workflow Scaffold CI](.github/workflows/ci.yml) z walidacją metadanych i testami regresyjnymi; nie buduje ani nie publikuje pakietów.
-
-## Architektura i bezpieczeństwo
-
-[Architektura](ARCHITECTURE.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [łańcuch dostaw](docs/security/supply-chain.md), [zarządzanie](GOVERNANCE.md) i [limity dokumentacji](docs/documentation.md). Publiczna dokumentacja API korzysta tylko z `site/` ([Pages](docs/pages.md)); `docs/` pozostaje wewnętrzne. [Wydania LIB](docs/releases.md) wymagają osobnej autoryzacji.
-
-## Rozwój
-
-[ROADMAP.md](ROADMAP.md): kryteria M0–M7; zadania: GitHub Issues; wydania: Milestones. Raport: `python scripts/roadmap_progress.py`.
+Autor: Mateusz Pomianek. Licencja: [Apache-2.0](LICENSE).
