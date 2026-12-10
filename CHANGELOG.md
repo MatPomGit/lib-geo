@@ -1,5 +1,9 @@
 # Historia zmian
 
+## 1.0.0 (źródła, bez wydania)
+
+- Transformacja punktów między układami: publiczne API, instalowalny pakiet i test pierwszego przepływu.
+
 ## [Unreleased]
 
 - 2026-11-29: doprecyzowano ARCHITECTURE.md, polecenia agentów i limity dokumentacji.

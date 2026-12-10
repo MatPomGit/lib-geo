@@ -61,3 +61,7 @@ Rozpocząć od jednego wektora testowego i istniejącej transformacji. Pełne SE
 ### Kryterium odbioru
 
 Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
+
+## Pierwszy przepływ w kodzie
+
+Przenosi punkt XY z istniejącego lokalnego układu kartezjańskiego do drugiego układu. Jeden krok obrotu (radiany przeciwnie do ruchu wskazówek zegara) i przesunięcia (te same jednostki co punkt), z nazwanymi układami i operacją odwrotną. Poza zakresem są geodezyjne układy odniesienia, SE(3), kalibracja i TF2. Szczegóły uruchomienia: [README.md](README.md). Wpięcie do odbiorcy pozostaje oddzielnym krokiem.
